@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Control — Link Permanen</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0f1113; color: #e6e8eb; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .card { width: 100%; max-width: 560px; background: #17191c; border: 1px solid #26292e; border-radius: 16px; padding: 28px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  .sub { color: #9aa0a6; font-size: 14px; margin: 0 0 20px; line-height: 1.5; }
+  .status { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 16px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #34c759; box-shadow: 0 0 0 4px rgba(52,199,89,.18); }
+  .url-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; background: #0f1113; border: 1px solid #26292e; border-radius: 10px; padding: 14px 16px; word-break: break-all; margin-bottom: 16px; }
+  .url-box a { color: #e6e8eb; text-decoration: none; }
+  .redirect-note { font-size: 14px; color: #9aa0a6; margin-bottom: 16px; line-height: 1.5; }
+  .redirect-note b { color: #e6e8eb; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .btn { display: inline-block; padding: 12px 18px; border-radius: 10px; font-size: 15px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; }
+  .btn-primary { background: #34c759; color: #06210f; }
+  .btn-ghost { background: transparent; color: #e6e8eb; border: 1px solid #3a3e44; }
+  .btn-link { background: none; color: #9aa0a6; padding: 12px 6px; font-size: 14px; }
+  h2 { font-size: 15px; margin: 24px 0 8px; }
+  p, li { font-size: 14px; color: #9aa0a6; line-height: 1.6; }
+  ul { margin: 0; padding-left: 18px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #e6e8eb; }
+  .dead { font-size: 13px; color: #6b7076; }
+  .dead code { color: #6b7076; }
+  .footer { margin-top: 24px; font-size: 12px; color: #6b7076; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Mission Control</h1>
+  <p class="sub">Link permanen ke dashboard. Alamat bore.pub berubah setiap terowongan restart — halaman ini selalu menunjuk ke alamat yang sedang hidup.</p>
+
+  <div class="status"><span class="dot"></span><span id="status-text">Dashboard sedang hidup — dicek 28 Nov 2026 pukul 21:10 WIB</span></div>
+
+  <div class="url-box"><a id="dash-link" href="http://bore.pub:27829" target="_blank" rel="noopener">http://bore.pub:27829</a></div>
+
+  <p class="redirect-note">Mengalihkan langsung ke dashboard dalam <b><span id="countdown">3</span> detik</b>… Kalau tidak berpindah, klik tombol di bawah.</p>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="http://bore.pub:27829" target="_blank" rel="noopener">Buka Dashboard</a>
+    <button class="btn btn-ghost" id="copy-btn" type="button">Salin alamat</button>
+    <button class="btn btn-link" id="cancel-btn" type="button">Batalkan pengalihan</button>
+  </div>
+
+  <h2>Kenapa alamatnya ganti terus?</h2>
+  <p>Dashboard berjalan di server lokal dan dipublikasikan lewat terowongan bore.pub. Setiap terowongan putus dan dibuat ulang, bore.pub memberi port acak yang baru. Alamat di halaman ini diperbarui otomatis setiap beberapa menit, jadi kamu cukup bookmark halaman ini sekali saja.</p>
+
+  <h2>Kalau dashboard tidak terbuka</h2>
+  <ul>
+    <li>Tunggu sekitar 5 menit lalu muat ulang halaman ini — penjaga otomatis sedang memulihkan terowongan dan memperbarui alamatnya.</li>
+    <li>Jangan pakai alamat bore.pub lama — semuanya di bawah ini sudah mati.</li>
+    <li>Kalau tetap tidak terbuka setelah 10 menit, kabari di chat.</li>
+  </ul>
+
+  <h2>Kenapa tidak deploy ke GitHub saja?</h2>
+  <p>Halaman ini memang di-host di GitHub Pages — linknya tidak pernah berubah. Tapi GitHub Pages hanya menyajikan file statis, sedangkan dashboardnya aplikasi hidup yang butuh server Node dan ledger tugas yang terus berubah. Jadi yang tinggal di sini hanya halaman pengarah ini; dashboardnya tetap di server, dijangkau lewat terowongan bore.pub.</p>
+
+  <p class="dead">Alamat lama yang sudah mati: <code>bore.pub:58214</code>, <code>bore.pub:17611</code>, <code>bore.pub:19366</code>, <code>bore.pub:46799</code>, <code>bore.pub:59582</code>, <code>bore.pub:63691</code>, <code>bore.pub:36775</code>, <code>bore.pub:27968</code>, <code>bore.pub:25218</code>, <code>bore.pub:5197</code>, <code>bore.pub:60137</code>, <code>bore.pub:12366</code>, <code>bore.pub:31632</code>, <code>bore.pub:54928</code>, <code>bore.pub:6387</code>, <code>bore.pub:15871</code>, <code>bore.pub:44043</code>, <code>bore.pub:32962</code>, <code>bore.pub:12742</code>, <code>bore.pub:38786</code>, <code>bore.pub:4906</code>, <code>bore.pub:17157</code>, <code>bore.pub:45391</code>, <code>bore.pub:56025</code>, <code>bore.pub:44630</code>, <code>bore.pub:21246</code>, <code>bore.pub:35369</code>, <code>bore.pub:44203</code>, <code>bore.pub:8832</code>, <code>bore.pub:58612</code>, <code>bore.pub:8667</code>, <code>bore.pub:9252</code>, <code>bore.pub:39349</code>, <code>bore.pub:48471</code>, <code>bore.pub:48798</code>, <code>bore.pub:49710</code>, <code>bore.pub:51529</code></p>
+
+  <p class="footer">Terakhir diperbarui 28 Nov 2026 pukul 21:10 WIB.</p>
+</div>
+<script>
+  var url = "http://bore.pub:27829";
+  var seconds = 3;
+  var timer = null;
+  var meta = null;
+
+  function stopRedirect() {
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (meta) { meta.remove(); meta = null; }
+    var note = document.querySelector(".redirect-note");
+    if (note) { note.textContent = "Pengalihan dibatalkan. Klik Buka Dashboard kalau mau masuk."; }
+  }
+
+  // Meta refresh sebagai pengalihan utama (tetap jalan walau skrip di bawah gagal).
+  meta = document.createElement("meta");
+  meta.setAttribute("http-equiv", "refresh");
+  meta.setAttribute("content", "3; url=" + url);
+  document.head.appendChild(meta);
+
+  // Hitung mundur + pengalihan cadangan via JS.
+  var cd = document.getElementById("countdown");
+  var tick = setInterval(function () {
+    seconds -= 1;
+    if (seconds <= 0) { clearInterval(tick); return; }
+    if (cd) { cd.textContent = seconds; }
+  }, 1000);
+  timer = setTimeout(function () { window.location.replace(url); }, 3000);
+
+  document.getElementById("cancel-btn").addEventListener("click", stopRedirect);
+
+  document.getElementById("copy-btn").addEventListener("click", function () {
+    var btn = this;
+    function done() { btn.textContent = "Disalin!"; setTimeout(function () { btn.textContent = "Salin alamat"; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(); });
+    } else { fallbackCopy(); }
+    function fallbackCopy() {
+      var ta = document.createElement("textarea");
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+</script>
+</body>
+</html>
