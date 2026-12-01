@@ -3,63 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mission Control — Link Permanen</title>
+<title>Mission Control — Tampilan Baca Saja</title>
 <style>
   :root { color-scheme: light dark; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0f1113; color: #e6e8eb; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-  .card { width: 100%; max-width: 560px; background: #17191c; border: 1px solid #26292e; border-radius: 16px; padding: 28px; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0f1113; color: #e6e8eb; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 24px; }
+  .card { width: 100%; max-width: 880px; background: #17191c; border: 1px solid #26292e; border-radius: 16px; padding: 28px; }
   h1 { font-size: 20px; margin: 0 0 6px; }
   .sub { color: #9aa0a6; font-size: 14px; margin: 0 0 20px; line-height: 1.5; }
   .status { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 16px; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: #34c759; box-shadow: 0 0 0 4px rgba(52,199,89,.18); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #f5a623; box-shadow: 0 0 0 4px rgba(245,166,35,.18); flex: none; }
   .url-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; background: #0f1113; border: 1px solid #26292e; border-radius: 10px; padding: 14px 16px; word-break: break-all; margin-bottom: 16px; }
   .url-box a { color: #e6e8eb; text-decoration: none; }
-  .redirect-note { font-size: 14px; color: #9aa0a6; margin-bottom: 16px; line-height: 1.5; }
-  .redirect-note b { color: #e6e8eb; }
+  .live-note { font-size: 14px; color: #9aa0a6; margin-bottom: 16px; line-height: 1.5; }
   .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
   .btn { display: inline-block; padding: 12px 18px; border-radius: 10px; font-size: 15px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; }
   .btn-primary { background: #34c759; color: #06210f; }
   .btn-ghost { background: transparent; color: #e6e8eb; border: 1px solid #3a3e44; }
-  .btn-link { background: none; color: #9aa0a6; padding: 12px 6px; font-size: 14px; }
-  h2 { font-size: 15px; margin: 24px 0 8px; }
+  h2 { font-size: 15px; margin: 28px 0 10px; }
   p, li { font-size: 14px; color: #9aa0a6; line-height: 1.6; }
   ul { margin: 0; padding-left: 18px; }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #e6e8eb; }
   .dead { font-size: 13px; color: #6b7076; }
   .dead code { color: #6b7076; }
   .footer { margin-top: 24px; font-size: 12px; color: #6b7076; }
+  .snap-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .snap-head h2 { margin: 0; }
+  .snap-meta { font-size: 13px; color: #9aa0a6; }
+  .chip { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .chip-off { background: rgba(244,67,54,.16); color: #ff8a80; }
+  .chip-on { background: rgba(52,199,89,.16); color: #7ee2a0; }
+  .chip-idle { background: rgba(154,160,166,.16); color: #c7ccd1; }
+  .chip-work { background: rgba(52,199,89,.16); color: #7ee2a0; }
+  .chip-pause { background: rgba(245,166,35,.16); color: #ffcc80; }
+  .agents { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-top: 12px; }
+  .agent { background: #0f1113; border: 1px solid #26292e; border-left: 4px solid #888; border-radius: 10px; padding: 12px 14px; }
+  .agent .name { font-size: 14px; font-weight: 700; color: #e6e8eb; }
+  .agent .role { font-size: 12px; color: #9aa0a6; margin: 2px 0 8px; }
+  .agent .task { font-size: 12px; color: #c7ccd1; line-height: 1.45; margin-top: 8px; word-break: break-word; }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+  .metric { background: #0f1113; border: 1px solid #26292e; border-radius: 10px; padding: 12px 14px; }
+  .metric .k { font-size: 12px; color: #9aa0a6; }
+  .metric .v { font-size: 16px; font-weight: 700; color: #e6e8eb; margin-top: 2px; word-break: break-word; }
+  .qlist { margin: 12px 0 0; padding: 0; list-style: none; }
+  .qlist li { background: #0f1113; border: 1px solid #26292e; border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; font-size: 13px; color: #c7ccd1; line-height: 1.5; word-break: break-word; }
+  .qlist li b { color: #e6e8eb; }
+  .logbox { background: #0f1113; border: 1px solid #26292e; border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #9aa0a6; line-height: 1.7; white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow-y: auto; }
+  .empty { font-size: 13px; color: #6b7076; margin-top: 12px; }
+  .snap-error { font-size: 13px; color: #ff8a80; margin-top: 12px; }
 </style>
 </head>
 <body>
 <div class="card">
   <h1>Mission Control</h1>
-  <p class="sub">Link permanen ke dashboard. Alamat bore.pub berubah setiap terowongan restart — halaman ini selalu menunjuk ke alamat yang sedang hidup.</p>
+  <p class="sub">Tampilan baca saja — snapshot dashboard yang diperbarui tiap ~5 menit dari server. Di sini kamu bisa melihat status agen, antrean, dan metrik, tapi tombol kontrol (antre, jeda, kirim tugas) tidak aktif. Kontrol penuh hanya ada di dashboard live.</p>
 
-  <div class="status"><span class="dot"></span><span id="status-text">Dashboard sedang hidup — dicek 30 Nov 2026 pukul 20:22 WIB</span></div>
+  <div class="status"><span class="dot"></span><span id="status-text">Alamat dashboard live — dicek 30 Nov 2026 pukul 20:22 WIB</span></div>
 
   <div class="url-box"><a id="dash-link" href="http://bore.pub:1555" target="_blank" rel="noopener">http://bore.pub:1555</a></div>
 
-  <p class="redirect-note">Mengalihkan langsung ke dashboard dalam <b><span id="countdown">3</span> detik</b>… Kalau tidak berpindah, klik tombol di bawah.</p>
+  <p class="live-note">Alamat di atas adalah dashboard live lewat terowongan bore.pub — alamatnya berubah setiap terowongan restart. Kalau terowongannya sedang mati, tombol di bawah tidak akan terbuka; pakai tampilan baca saja di bawah ini sampai terowongan pulih.</p>
 
   <div class="actions">
-    <a class="btn btn-primary" href="http://bore.pub:1555" target="_blank" rel="noopener">Buka Dashboard</a>
-    <button class="btn btn-ghost" id="copy-btn" type="button">Salin alamat</button>
-    <button class="btn btn-link" id="cancel-btn" type="button">Batalkan pengalihan</button>
+    <a class="btn btn-primary" href="http://bore.pub:1555" target="_blank" rel="noopener">Buka Dashboard Live</a>
+    <button class="btn btn-ghost" id="copy-btn" type="button">Salin alamat live</button>
   </div>
 
-  <h2>Kenapa alamatnya ganti terus?</h2>
-  <p>Dashboard berjalan di server lokal dan dipublikasikan lewat terowongan bore.pub. Setiap terowongan putus dan dibuat ulang, bore.pub memberi port acak yang baru. Alamat di halaman ini diperbarui otomatis setiap beberapa menit, jadi kamu cukup bookmark halaman ini sekali saja.</p>
+  <hr style="border: none; border-top: 1px solid #26292e; margin: 28px 0 0;">
 
-  <h2>Kalau dashboard tidak terbuka</h2>
+  <div class="snap-head">
+    <h2>Snapshot Dashboard</h2>
+    <span class="snap-meta" id="snap-meta">Memuat data…</span>
+  </div>
+  <p class="snap-error" id="snap-error" hidden></p>
+
+  <h2>Terowongan</h2>
+  <p id="tunnel-line">Memuat…</p>
+
+  <h2>Agen <span id="agents-count"></span></h2>
+  <div class="agents" id="agents"></div>
+
+  <h2>Antrean <span id="queue-count"></span></h2>
+  <ul class="qlist" id="queue"></ul>
+
+  <h2>Sistem</h2>
+  <div class="metrics" id="metrics"></div>
+
+  <h2>Jadwal Berikutnya</h2>
+  <ul class="qlist" id="schedules"></ul>
+
+  <h2>Aktivitas Terakhir</h2>
+  <div class="logbox" id="log">Memuat…</div>
+
+  <h2>Kenapa alamatnya ganti terus?</h2>
+  <p>Dashboard berjalan di server lokal dan dipublikasikan lewat terowongan bore.pub. Setiap terowongan putus dan dibuat ulang, bore.pub memberi port acak yang baru. Alamat live di halaman ini diperbarui otomatis setiap beberapa menit, jadi kamu cukup bookmark halaman ini sekali saja. Snapshot di atas diperbarui dengan cara yang sama — penjaga otomatis mendorong data terbaru ke halaman ini tiap 5 menit.</p>
+
+  <h2>Kalau dashboard live tidak terbuka</h2>
   <ul>
+    <li>Pakai snapshot di halaman ini dulu — isinya data asli dari server, hanya tertinggal paling lama ~5 menit.</li>
     <li>Tunggu sekitar 5 menit lalu muat ulang halaman ini — penjaga otomatis sedang memulihkan terowongan dan memperbarui alamatnya.</li>
     <li>Jangan pakai alamat bore.pub lama — semuanya di bawah ini sudah mati.</li>
     <li>Kalau tetap tidak terbuka setelah 10 menit, kabari di chat.</li>
   </ul>
-
-  <h2>Kenapa tidak deploy ke GitHub saja?</h2>
-  <p>Halaman ini memang di-host di GitHub Pages — linknya tidak pernah berubah. Tapi GitHub Pages hanya menyajikan file statis, sedangkan dashboardnya aplikasi hidup yang butuh server Node dan ledger tugas yang terus berubah. Jadi yang tinggal di sini hanya halaman pengarah ini; dashboardnya tetap di server, dijangkau lewat terowongan bore.pub.</p>
 
   <p class="dead">Alamat lama yang sudah mati: <code>bore.pub:58214</code>, <code>bore.pub:17611</code>, <code>bore.pub:19366</code>, <code>bore.pub:46799</code>, <code>bore.pub:59582</code>, <code>bore.pub:63691</code>, <code>bore.pub:36775</code>, <code>bore.pub:27968</code>, <code>bore.pub:25218</code>, <code>bore.pub:5197</code>, <code>bore.pub:60137</code>, <code>bore.pub:12366</code>, <code>bore.pub:31632</code>, <code>bore.pub:54928</code>, <code>bore.pub:6387</code>, <code>bore.pub:15871</code>, <code>bore.pub:44043</code>, <code>bore.pub:32962</code>, <code>bore.pub:12742</code>, <code>bore.pub:38786</code>, <code>bore.pub:4906</code>, <code>bore.pub:17157</code>, <code>bore.pub:45391</code>, <code>bore.pub:56025</code>, <code>bore.pub:44630</code>, <code>bore.pub:21246</code>, <code>bore.pub:35369</code>, <code>bore.pub:44203</code>, <code>bore.pub:8832</code>, <code>bore.pub:58612</code>, <code>bore.pub:8667</code>, <code>bore.pub:9252</code>, <code>bore.pub:39349</code>, <code>bore.pub:48471</code>, <code>bore.pub:48798</code>, <code>bore.pub:49710</code>, <code>bore.pub:51529</code>, <code>bore.pub:27829</code>, <code>bore.pub:3229</code>, <code>bore.pub:52337</code>, <code>bore.pub:29848</code>, <code>bore.pub:38656</code>, <code>bore.pub:21445</code>, <code>bore.pub:18470</code>, <code>bore.pub:7710</code>, <code>bore.pub:3478</code>, <code>bore.pub:2319</code>, <code>bore.pub:47692</code>, <code>bore.pub:43653</code>, <code>bore.pub:5627</code>, <code>bore.pub:33695</code>, <code>bore.pub:38927</code>, <code>bore.pub:1065</code>, <code>bore.pub:57915</code>, <code>bore.pub:18860</code>, <code>bore.pub:21366</code>, <code>bore.pub:61021</code>, <code>bore.pub:30484</code>, <code>bore.pub:1516</code>, <code>bore.pub:5432</code>, <code>bore.pub:15636</code>, <code>bore.pub:31671</code>, <code>bore.pub:36455</code>, <code>bore.pub:4843</code>, <code>bore.pub:12914</code>, <code>bore.pub:55630</code>, <code>bore.pub:40348</code>, <code>bore.pub:56710</code>, <code>bore.pub:27875</code>, <code>bore.pub:51294</code>, <code>bore.pub:24618</code>, <code>bore.pub:20850</code>, <code>bore.pub:49897</code>, <code>bore.pub:3588</code>, <code>bore.pub:52619</code>, <code>bore.pub:26331</code>, <code>bore.pub:20682</code>, <code>bore.pub:61315</code>, <code>bore.pub:31257</code>, <code>bore.pub:49304</code>, <code>bore.pub:49797</code>, <code>bore.pub:22281</code>, <code>bore.pub:10153</code>, <code>bore.pub:12765</code>, <code>bore.pub:29980</code></p>
 
@@ -67,37 +112,10 @@
 </div>
 <script>
   var url = "http://bore.pub:1555";
-  var seconds = 3;
-  var timer = null;
-  var meta = null;
-
-  function stopRedirect() {
-    if (timer) { clearTimeout(timer); timer = null; }
-    if (meta) { meta.remove(); meta = null; }
-    var note = document.querySelector(".redirect-note");
-    if (note) { note.textContent = "Pengalihan dibatalkan. Klik Buka Dashboard kalau mau masuk."; }
-  }
-
-  // Meta refresh sebagai pengalihan utama (tetap jalan walau skrip di bawah gagal).
-  meta = document.createElement("meta");
-  meta.setAttribute("http-equiv", "refresh");
-  meta.setAttribute("content", "3; url=" + url);
-  document.head.appendChild(meta);
-
-  // Hitung mundur + pengalihan cadangan via JS.
-  var cd = document.getElementById("countdown");
-  var tick = setInterval(function () {
-    seconds -= 1;
-    if (seconds <= 0) { clearInterval(tick); return; }
-    if (cd) { cd.textContent = seconds; }
-  }, 1000);
-  timer = setTimeout(function () { window.location.replace(url); }, 3000);
-
-  document.getElementById("cancel-btn").addEventListener("click", stopRedirect);
 
   document.getElementById("copy-btn").addEventListener("click", function () {
     var btn = this;
-    function done() { btn.textContent = "Disalin!"; setTimeout(function () { btn.textContent = "Salin alamat"; }, 1500); }
+    function done() { btn.textContent = "Disalin!"; setTimeout(function () { btn.textContent = "Salin alamat live"; }, 1500); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(); });
     } else { fallbackCopy(); }
@@ -108,6 +126,94 @@
       document.body.removeChild(ta); done();
     }
   });
+
+  // ---- Snapshot baca saja (state.json, didorong tiap ~5 menit oleh penjaga) ----
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtWIB(iso) {
+    if (!iso) return "—";
+    return String(iso).slice(0, 16).replace("T", " ") + " WIB";
+  }
+  function statusLabel(st) {
+    if (st === "working") return "Bekerja";
+    if (st === "paused") return "Jeda";
+    return "Istirahat";
+  }
+  function statusChip(st) {
+    if (st === "working") return '<span class="chip chip-work">Bekerja</span>';
+    if (st === "paused") return '<span class="chip chip-pause">Jeda</span>';
+    return '<span class="chip chip-idle">Istirahat</span>';
+  }
+
+  function render(state) {
+    document.getElementById("snap-meta").textContent = "Data terakhir: " + fmtWIB(state.generatedAt) + " • muat ulang otomatis tiap 60 dtk";
+
+    var t = (state.vps && state.vps.tunnel) || {};
+    var tunnelEl = document.getElementById("tunnel-line");
+    if (t.online) {
+      tunnelEl.innerHTML = '<span class="chip chip-on">Live</span> Terowongan hidup di <code>' + esc(t.url || "") + '</code> — klik Buka Dashboard Live di atas.';
+    } else {
+      tunnelEl.innerHTML = '<span class="chip chip-off">Mati</span> Terowongan bore.pub sedang mati (alamat terakhir <code>' + esc(t.url || "") + '</code>). Snapshot di bawah tetap diperbarui tiap 5 menit.';
+    }
+
+    var agents = state.agents || [];
+    var working = agents.filter(function (a) { return a.status === "working"; }).length;
+    document.getElementById("agents-count").textContent = "(" + working + " bekerja)";
+    document.getElementById("agents").innerHTML = agents.map(function (a) {
+      var taskHtml = "";
+      if (a.task && a.task.title) {
+        taskHtml = '<div class="task">' + esc(a.task.title) + (a.task.detail ? "<br>" + esc(a.task.detail) : "") + "</div>";
+      }
+      return '<div class="agent" style="border-left-color:' + esc(a.color || "#888") + '">' +
+        '<div class="name">' + esc(a.id) + "</div>" +
+        '<div class="role">' + esc(a.role || "") + "</div>" +
+        statusChip(a.status) + taskHtml + "</div>";
+    }).join("");
+
+    var queued = (state.queue || []).filter(function (q) { return q.status === "queued"; });
+    document.getElementById("queue-count").textContent = "(" + queued.length + " menunggu)";
+    document.getElementById("queue").innerHTML = queued.length ? queued.slice(0, 8).map(function (q) {
+      return "<li><b>" + esc(q.agent || "?") + "</b> — " + esc(q.prompt || "") + "</li>";
+    }).join("") : '<li class="empty">Antrean kosong.</li>';
+
+    var vps = state.vps || {};
+    var mem = vps.memory || {};
+    var disk = vps.disk || {};
+    var cpu = vps.cpu || {};
+    document.getElementById("metrics").innerHTML =
+      '<div class="metric"><div class="k">Beban CPU (1 mnt)</div><div class="v">' + esc(String(cpu.load1 != null ? cpu.load1 : "—")) + "</div></div>" +
+      '<div class="metric"><div class="k">Memori container</div><div class="v">' + esc(mem.containerUsedLabel || "—") + "</div></div>" +
+      '<div class="metric"><div class="k">Disk terpakai</div><div class="v">' + esc((disk.usedLabel || "—") + " / " + (disk.totalLabel || "—")) + (disk.pct != null ? " (" + disk.pct + "%)" : "") + "</div></div>" +
+      '<div class="metric"><div class="k">Uptime server</div><div class="v">' + esc(vps.uptimeLabel || "—") + "</div></div>";
+
+    var upcoming = (state.schedules || []).filter(function (s) { return s.next_iso && s.enabled; })
+      .sort(function (a, b) { return (a.next_ts || 0) - (b.next_ts || 0); }).slice(0, 5);
+    document.getElementById("schedules").innerHTML = upcoming.length ? upcoming.map(function (s) {
+      return "<li><b>" + esc(s.title || s.id) + "</b> — " + esc(s.label || "") + " • berikutnya " + esc(fmtWIB(s.next_iso)) + "</li>";
+    }).join("") : '<li class="empty">Tidak ada jadwal berikutnya.</li>';
+
+    var log = state.log || [];
+    document.getElementById("log").textContent = log.length ? log.slice(-10).join("\n") : "Belum ada aktivitas tercatat.";
+  }
+
+  function loadState() {
+    fetch("state.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (state) {
+        document.getElementById("snap-error").hidden = true;
+        render(state);
+      })
+      .catch(function (e) {
+        var err = document.getElementById("snap-error");
+        err.hidden = false;
+        err.textContent = "Snapshot belum tersedia (" + e.message + ") — penjaga akan mendorong data pertama dalam beberapa menit. Coba muat ulang halaman ini.";
+      });
+  }
+  loadState();
+  setInterval(loadState, 60000);
 </script>
 </body>
 </html>
