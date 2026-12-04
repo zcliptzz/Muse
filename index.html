@@ -62,7 +62,7 @@
 
   <div class="url-box"><a id="dash-link" href="https://luyug-87-81-235-98.free.pinggy.net" target="_blank" rel="noopener">https://luyug-87-81-235-98.free.pinggy.net</a></div>
 
-  <p class="live-note">Alamat di atas adalah dashboard live lewat terowongan bore.pub — alamatnya berubah setiap terowongan restart. Kalau terowongannya sedang mati, tombol di bawah tidak akan terbuka; pakai tampilan baca saja di bawah ini sampai terowongan pulih.</p>
+  <p class="live-note">Alamat di atas adalah dashboard live lewat terowongan — alamatnya berubah setiap terowongan restart. Kalau terowongannya sedang mati, tombol di bawah tidak akan terbuka; pakai tampilan baca saja di bawah ini sampai terowongan pulih.</p>
 
   <div class="actions">
     <a class="btn btn-primary" href="https://luyug-87-81-235-98.free.pinggy.net" target="_blank" rel="noopener">Buka Dashboard Live</a>
@@ -96,13 +96,13 @@
   <div class="logbox" id="log">Memuat…</div>
 
   <h2>Kenapa alamatnya ganti terus?</h2>
-  <p>Dashboard berjalan di server lokal dan dipublikasikan lewat terowongan bore.pub. Setiap terowongan putus dan dibuat ulang, bore.pub memberi port acak yang baru. Alamat live di halaman ini diperbarui otomatis setiap beberapa menit, jadi kamu cukup bookmark halaman ini sekali saja. Snapshot di atas diperbarui dengan cara yang sama — penjaga otomatis mendorong data terbaru ke halaman ini tiap 5 menit.</p>
+  <p>Dashboard berjalan di server lokal dan dipublikasikan lewat terowongan. Setiap terowongan putus dan dibuat ulang, alamat baru diberikan. Alamat live di halaman ini diperbarui otomatis setiap beberapa menit, jadi kamu cukup bookmark halaman ini sekali saja. Snapshot di atas diperbarui dengan cara yang sama — penjaga otomatis mendorong data terbaru ke halaman ini tiap 5 menit.</p>
 
   <h2>Kalau dashboard live tidak terbuka</h2>
   <ul>
     <li>Pakai snapshot di halaman ini dulu — isinya data asli dari server, hanya tertinggal paling lama ~5 menit.</li>
     <li>Tunggu sekitar 5 menit lalu muat ulang halaman ini — penjaga otomatis sedang memulihkan terowongan dan memperbarui alamatnya.</li>
-    <li>Jangan pakai alamat bore.pub lama — semuanya di bawah ini sudah mati.</li>
+    <li>Jangan pakai alamat lama — semuanya di bawah ini sudah mati.</li>
     <li>Kalau tetap tidak terbuka setelah 10 menit, kabari di chat.</li>
   </ul>
 
@@ -156,7 +156,7 @@
     if (t.online) {
       tunnelEl.innerHTML = '<span class="chip chip-on">Live</span> Terowongan hidup di <code>' + esc(t.url || "") + '</code> — klik Buka Dashboard Live di atas.';
     } else {
-      tunnelEl.innerHTML = '<span class="chip chip-off">Mati</span> Terowongan bore.pub sedang mati (alamat terakhir <code>' + esc(t.url || "") + '</code>). Snapshot di bawah tetap diperbarui tiap 5 menit.';
+      tunnelEl.innerHTML = '<span class="chip chip-off">Mati</span> Terowongan sedang mati (alamat terakhir <code>' + esc(t.url || "") + '</code>). Snapshot di bawah tetap diperbarui tiap 5 menit.';
     }
 
     var agents = state.agents || [];
